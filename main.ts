@@ -6,9 +6,9 @@
 // fast when that breadth turns into distribution. A second, tiny tier exists only to keep pace
 // with the >=20-coin round-trip guardrail; it is not expected to make money on its own.
 //
-// Tier 1 (conviction): age 180-10000 slots, >=15 unique buyers, >=20 buys, sell SOL <=28% of buy
+// Tier 1 (conviction): age 180-10000 slots, >=18 unique buyers, >=24 buys, sell SOL <=28% of buy
 // SOL, real reserve 2.5-45 SOL, price lift 1.25-3.2x first sight, decayed net flow (half-life
-// 300 slots) >=0.7 SOL with short flow (half-life 80) still positive, no single buyer >50% of buy
+// 300 slots) >=1.0 SOL with short flow (half-life 80) still positive, no single buyer >50% of buy
 // SOL, creator has not sold >15% of buy SOL. Stake 0.30-0.40 SOL by flow, always capped by
 // state.maxBuyLamports (1% of real reserve), skipped below 0.02 SOL.
 // Tier 2 (pace probes, 0.021 SOL): only when decided entries lag the pace target (20 by 120k
@@ -28,9 +28,9 @@ import { runBot, type OrderInput } from './vendor/makefun-bot.ts';
 
 const SOL = 1_000_000_000;
 const T1 = {
-  minAge: 180, maxAge: 10_000, minBuyers: 15, minBuys: 20, maxSellRatio: 0.28,
+  minAge: 180, maxAge: 10_000, minBuyers: 18, minBuys: 24, maxSellRatio: 0.28,
   minReserve: 2.5, maxReserve: 45, minLift: 1.25, maxLift: 3.2,
-  minFlow: 0.7, maxWhale: 0.5, maxCreatorSellRatio: 0.15,
+  minFlow: 1.0, maxWhale: 0.5, maxCreatorSellRatio: 0.15,
 };
 const PROBE = {
   minAge: 120, maxAge: 14_000, minBuyers: 9, minBuys: 12, maxSellRatio: 0.4,
